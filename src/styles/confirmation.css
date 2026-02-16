@@ -1,0 +1,99 @@
+/* ============================================
+   CONFIRMATION PAGE STYLES
+   ============================================ */
+
+.page-confirmation {
+  min-height: 100vh;
+}
+
+.page-confirmation h1 {
+  font-family: var(--font-decorative);
+  font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+  text-align: center;
+  margin-top: 24px;
+  line-height: 1.4;
+}
+
+.confirmation-image img {
+  max-width: 300px;
+  width: 80vw;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.button-group {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 80px;
+}
+
+.confirm-btn {
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 16px 32px;
+  border-radius: 12px;
+  border: 2px solid;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+/* Yes button */
+.yes-btn {
+  border-color: var(--color-accent-red);
+  background: var(--color-white);
+  color: var(--color-accent-red);
+}
+
+.yes-btn:hover {
+  background: var(--color-accent-red);
+  color: var(--color-white);
+}
+
+/* Dodge button: smooth slide for left/top, keep visual transitions too */
+.dodge-btn-fixed {
+  transition: left 0.18s ease-out, top 0.18s ease-out, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* No button */
+.no-btn {
+  border-color: var(--color-accent-deep-pink);
+  background: var(--color-accent-deep-pink);
+  color: var(--color-white);
+}
+
+.no-btn:hover {
+  box-shadow: 0 4px 20px rgba(230, 0, 115, 0.5);
+}
+
+.no-btn.very-enlarged {
+  animation: pulse-glow 1s ease-in-out infinite alternate;
+}
+
+/* Image spam layer */
+.image-spam-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.spam-image {
+  position: absolute;
+  border-radius: 4px;
+  transform: rotate(var(--rotate, 5deg));
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  .button-group {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

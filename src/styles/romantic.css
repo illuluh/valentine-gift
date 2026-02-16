@@ -1,0 +1,193 @@
+/* ============================================
+   ROMANTIC PAGE STYLES
+   ============================================ */
+
+.page-romantic {
+  min-height: 100vh;
+  transition: background 0.6s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.romantic-content {
+  padding: 24px 20px;
+  gap: 0;
+  justify-content: center;
+}
+
+/* --- Progress Dots --- */
+.scene-progress {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent-pink);
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  background: var(--color-accent-deep-pink);
+  opacity: 1;
+}
+
+.progress-dot.done {
+  background: var(--color-accent-red);
+  opacity: 0.7;
+}
+
+/* --- Scene Layout --- */
+.romantic-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.finale-scene {
+  justify-content: center;
+}
+
+/* --- Scene Image --- */
+.scene-image-wrapper {
+  position: relative;
+}
+
+.scene-image {
+  width: min(260px, 70vw);
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+
+/* --- Scene Text --- */
+.scene-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.scene-line {
+  font-family: var(--font-ui);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.scene-line.line-kaomoji {
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  margin-top: 8px;
+}
+
+.scene-line.line-big {
+  font-family: var(--font-decorative);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  color: var(--color-accent-deep-pink);
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.scene-line.line-kaomoji.line-big {
+  font-family: var(--font-ui);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+/* --- Navigation Buttons --- */
+.scene-nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32px;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-btn {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 24px;
+  border: 2px solid var(--color-accent-red);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-prev {
+  background: transparent;
+  color: var(--color-accent-red);
+}
+
+.nav-prev:hover {
+  background: var(--color-accent-red);
+  color: var(--color-white);
+}
+
+.nav-next {
+  background: var(--color-accent-deep-pink);
+  border-color: var(--color-accent-deep-pink);
+  color: var(--color-white);
+  box-shadow: 0 4px 15px rgba(230, 0, 115, 0.3);
+}
+
+.nav-next:hover {
+  box-shadow: 0 6px 25px rgba(230, 0, 115, 0.5);
+}
+
+/* --- Finale Heart --- */
+.finale-hearts {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.big-heart {
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: var(--color-accent-deep-pink);
+  animation: heart-beat 1.2s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .scene-image {
+    width: min(220px, 65vw);
+  }
+
+  .romantic-scene {
+    gap: 18px;
+  }
+
+  .scene-nav {
+    margin-top: 24px;
+  }
+
+  .nav-btn {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+}

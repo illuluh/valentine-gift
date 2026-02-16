@@ -1,0 +1,189 @@
+/* ============================================
+   LETTER PAGE & ENVELOPE STYLES
+   ============================================ */
+
+.letter-page {
+  overscroll-behavior: none;
+  touch-action: none;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* --- Envelope --- */
+.envelope-wrapper {
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope {
+  position: relative;
+  width: min(320px, 85vw);
+  height: min(200px, 53vw);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background-color: var(--color-accent-red);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  margin: 0 auto;
+}
+
+.envelope-closed-glow {
+  animation: glow-pulse 2s ease-in-out infinite alternate;
+}
+
+/* Flap (top triangle) */
+.envelope-flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  border-left: calc(min(320px, 85vw) / 2) solid transparent;
+  border-right: calc(min(320px, 85vw) / 2) solid transparent;
+  border-bottom: calc(min(200px, 53vw) * 0.45) solid transparent;
+  border-top: calc(min(200px, 53vw) * 0.55) solid var(--color-accent-red);
+  transform-origin: top;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Pocket (front) */
+.envelope-pocket {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  border-left: calc(min(320px, 85vw) / 2) solid var(--color-accent-pink);
+  border-right: calc(min(320px, 85vw) / 2) solid var(--color-accent-pink);
+  border-bottom: calc(min(200px, 53vw) / 2) solid var(--color-accent-coral);
+  border-top: calc(min(200px, 53vw) / 2) solid transparent;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* Letter paper */
+.letter-paper {
+  position: relative;
+  background-color: var(--color-white);
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  height: 90%;
+  top: 5%;
+  border-radius: 6px;
+  box-shadow: 0 2px 26px rgba(0, 0, 0, 0.12);
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Letter content text */
+.letter-content {
+  padding: 12% 8%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.letter-line {
+  font-family: var(--font-decorative);
+  font-style: italic;
+  text-align: center;
+  font-size: clamp(0.65rem, 2.2vw, 1rem);
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.letter-line.line-addressee {
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(0.55rem, 1.8vw, 0.8rem);
+  text-align: left;
+  margin-bottom: 4px;
+  color: var(--color-accent-deep-pink);
+}
+
+/* --- Hearts --- */
+.hearts-container {
+  position: absolute;
+  top: calc(min(200px, 53vw) / 2);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heart-shape {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.heart-shape::before,
+.heart-shape::after {
+  position: absolute;
+  content: '';
+  left: 25px;
+  top: 0;
+  width: 25px;
+  height: 40px;
+  background: var(--color-accent-deep-pink);
+  border-radius: 25px 25px 0 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart-shape::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* --- Swipe Hint --- */
+.swipe-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-accent-red);
+}
+
+.swipe-arrow {
+  font-size: 1.8rem;
+  display: inline-block;
+}
+
+.swipe-hint-text {
+  opacity: 0.8;
+}
+
+/* Continue button (keyboard fallback) */
+.continue-fallback {
+  margin-top: 16px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 20px;
+  border: 2px solid var(--color-accent-red);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-accent-red);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.continue-fallback:hover {
+  background: var(--color-accent-red);
+  color: var(--color-white);
+}
+
+/* --- Letter Assembly (the draggable wrapper) --- */
+.letter-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

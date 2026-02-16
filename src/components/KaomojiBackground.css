@@ -1,0 +1,17 @@
+.kaomoji-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.kaomoji-float {
+  position: absolute;
+  bottom: -40px;
+  pointer-events: none;
+  opacity: 0;
+  font-size: 1.5rem;
+  color: var(--color-accent-pink);
+  animation: float-up linear forwards;
+}

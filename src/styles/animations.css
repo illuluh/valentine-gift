@@ -1,0 +1,65 @@
+/* ============================================
+   SHARED KEYFRAME ANIMATIONS
+   ============================================ */
+
+/* Floating kaomoji — rises from bottom to top */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.15;
+  }
+  90% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(calc(-100vh - 60px)) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+/* Inline kaomoji subtle bounce */
+@keyframes kaomoji-bounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-5px); }
+}
+
+/* No button pulse glow at very-enlarged stage */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 8px 40px rgba(230, 0, 115, 0.5); }
+  100% { box-shadow: 0 12px 60px rgba(230, 0, 115, 0.9); }
+}
+
+/* Spam image pop-in */
+@keyframes spam-pop {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(var(--rotate, 5deg));
+    opacity: 0.9;
+  }
+}
+
+/* Envelope idle glow pulse */
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 4px 20px rgba(217, 83, 79, 0.3), 0 0 40px rgba(230, 0, 115, 0.1);
+  }
+  100% {
+    box-shadow: 0 4px 30px rgba(217, 83, 79, 0.5), 0 0 80px rgba(230, 0, 115, 0.25);
+  }
+}
+
+/* Sus overlay image pop */
+@keyframes sus-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,6 @@
+.kaomoji-inline {
+  display: inline-block;
+  color: var(--color-text-kaomoji);
+  font-family: var(--font-ui);
+  animation: kaomoji-bounce var(--kaomoji-float-duration) ease-in-out infinite alternate;
+}
